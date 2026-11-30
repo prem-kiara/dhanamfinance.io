@@ -75,14 +75,20 @@
 
 <script>
 (function () {
-  // ── The one line to edit when Apple approves the app ──────────────
-  // App Store Connect -> your app -> App Information -> General Information
-  // -> "Apple ID" (a 9-10 digit number). Put it here, e.g. "6745123456".
-  // Until it is set, an iPhone falls back to asking Apple for it (below), so
-  // this page starts working on its own the day the app goes live.
-  var APPLE_APP_ID = "";
+  // ── Set 2026-11-30, the day Apple published the app ───────────────
+  // "Dhanam One" went live on the App Store on 2026-11-29 (first release
+  // 1.0.8). This is its App Store Connect "Apple ID", confirmed against
+  // Apple's own lookup for bundle id com.dhanam.one, which answers:
+  //   trackId 6778345719 -> https://apps.apple.com/in/app/dhanam-one/id6778345719
+  // Setting it means an iPhone goes straight to the App Store instead of
+  // waiting on that lookup, and still works if Apple's lookup is unreachable.
+  // The QR code itself is UNCHANGED and must stay so: it encodes
+  // https://dhanamfinance.com/app and is already on printed standees.
+  var APPLE_APP_ID = "6778345719";
 
   var BUNDLE_ID = "com.dhanam.one";
+  // The storefront the app is published in. Only used for the lookup below.
+  var STORE_COUNTRY = "in";
   var PLAY_URL  = "https://play.google.com/store/apps/details?id=" + BUNDLE_ID;
   var APPLE_URL = APPLE_APP_ID ? "https://apps.apple.com/app/id" + APPLE_APP_ID : "";
 
@@ -121,7 +127,16 @@
     setTimeout(function () { finish(null); }, 2500);
     try {
       var x = new XMLHttpRequest();
-      x.open("GET", "https://itunes.apple.com/lookup?bundleId=" + BUNDLE_ID, true);
+      // country=in is NOT optional. Apple's lookup defaults to the US
+      // storefront and Dhanam One is published in India only, so the bare
+      // lookup answers resultCount 0 FOREVER — not just while in review —
+      // and every iPhone falls to the chooser. This is what made the QR read
+      // as broken after Apple published on 2026-11-29. Checked live, both ways:
+      //   ?bundleId=com.dhanam.one            -> resultCount 0
+      //   ?bundleId=com.dhanam.one&country=in -> resultCount 1 (6778345719)
+      // If the app is ever sold in more storefronts, asking India still finds
+      // it, and the APPLE_APP_ID url above is storefront-neutral regardless.
+      x.open("GET", "https://itunes.apple.com/lookup?bundleId=" + BUNDLE_ID + "&country=" + STORE_COUNTRY, true);
       x.onload = function () {
         var url = null;
         try {
