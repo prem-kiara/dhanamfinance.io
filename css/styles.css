@@ -4590,3 +4590,146 @@ html.js-reveal .slide-in-right.visible {
     padding: var(--space-lg);
   }
 }
+
+/* ============================================
+   LEGAL DOCUMENTS  (/privacy, /account-deletion)
+   ============================================
+   These two pages are the only ones on the site written as plain
+   prose: bare h2/h3/p/ul with no component classes and no inline
+   spacing. The global `* { margin:0; padding:0 }` reset therefore
+   strips every margin off them and the marketing heading scale
+   (h2 2.75rem, h3 2rem) applies, so headings collide with the text
+   under them and h2/h3 read as the same level. These rules give the
+   documents their own type scale and vertical rhythm. Everything is
+   scoped to .legal-doc, so no other page is affected. */
+
+/* `section:not(.hero):not(.trust-bar) { padding-top: 3rem }` is
+   specificity (0,2,1) and outranks `.page-header` (0,1,0), which drops
+   the header's 120px top padding and slides the heading under the fixed
+   nav. Other pages escape this only because they set the padding inline
+   on the hero. This selector is (0,2,1) and declared later, so it wins. */
+section.page-header.page-header--doc {
+  padding-top: 148px;
+  padding-bottom: var(--space-2xl);
+  background: linear-gradient(180deg, var(--cream) 0%, var(--gray-50) 100%);
+}
+
+.page-header--doc h1 {
+  font-size: 2.3rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin-bottom: var(--space-sm);
+}
+
+.page-header--doc > .container > p {
+  color: var(--gray-600);
+  line-height: 1.6;
+  max-width: 62ch;
+}
+
+.page-header--doc > .container > p + p {
+  margin-top: var(--space-xs);
+}
+
+/* --- document body --- */
+
+.legal-doc > p,
+.legal-doc > ul,
+.legal-doc > ol {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--gray-700);
+}
+
+.legal-doc > p {
+  margin-bottom: var(--space-md);
+}
+
+.legal-doc > h2 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: var(--navy);
+  margin-top: var(--space-2xl);
+  margin-bottom: var(--space-md);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--gray-200);
+  scroll-margin-top: 100px;
+}
+
+.legal-doc > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* h3 drops to the body font so a sub-clause can never be mistaken for
+   a section heading, which is what the 2.75rem/2rem serif pair did. */
+.legal-doc > h3 {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  color: var(--navy);
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-sm);
+  scroll-margin-top: 100px;
+}
+
+.legal-doc > h2 + h3 {
+  margin-top: 0;
+}
+
+.legal-doc > ul,
+.legal-doc > ol {
+  padding-left: 1.4rem;
+  margin-bottom: var(--space-md);
+}
+
+.legal-doc > ul > li,
+.legal-doc > ol > li {
+  margin-bottom: var(--space-sm);
+  padding-left: 0.2rem;
+  line-height: 1.7;
+}
+
+.legal-doc > ul > li:last-child,
+.legal-doc > ol > li:last-child {
+  margin-bottom: 0;
+}
+
+.legal-doc > ul > li::marker {
+  color: var(--primary);
+}
+
+.legal-doc strong {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.legal-doc > p > a,
+.legal-doc li > a {
+  color: var(--primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.legal-doc > p > a:hover,
+.legal-doc li > a:hover {
+  color: var(--primary);
+}
+
+@media (max-width: 640px) {
+  section.page-header.page-header--doc {
+    padding-top: 120px;
+  }
+
+  .page-header--doc h1 {
+    font-size: 1.75rem;
+  }
+
+  .legal-doc > h2 {
+    font-size: 1.3rem;
+    margin-top: var(--space-xl);
+  }
+}
